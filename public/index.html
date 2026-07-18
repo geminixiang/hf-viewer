@@ -1,10 +1,45 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A fast, focused viewer for discovering models on Hugging Face." />
-  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="description" content="Discover trending Hugging Face models with live data. Search, filter, and compare open AI models by task, downloads, likes, size, and recency." />
+  <meta name="keywords" content="Hugging Face models, AI models, machine learning models, open source AI, LLM, model explorer, text generation, image generation" />
+  <meta name="author" content="HF Viewer" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="googlebot" content="index, follow" />
+  <meta name="application-name" content="HF Viewer" />
+  <meta name="apple-mobile-web-app-title" content="HF Viewer" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="theme-color" content="#f6f5f0" />
+
+  <link rel="canonical" href="https://hf-viewer.pages.dev/" />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="HF Viewer" />
+  <meta property="og:title" content="HF Viewer — Explore Hugging Face Models" />
+  <meta property="og:description" content="Discover trending Hugging Face models with live data. Search, filter, and compare the open model ecosystem." />
+  <meta property="og:url" content="https://hf-viewer.pages.dev/" />
+  <meta property="og:image" content="https://hf-viewer.pages.dev/og-image.png" />
+  <meta property="og:image:secure_url" content="https://hf-viewer.pages.dev/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="HF Viewer — Explore the open model ecosystem" />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="HF Viewer — Explore Hugging Face Models" />
+  <meta name="twitter:description" content="Search, filter, and compare trending Hugging Face models with live data." />
+  <meta name="twitter:image" content="https://hf-viewer.pages.dev/og-image.png" />
+  <meta name="twitter:image:alt" content="HF Viewer — Explore the open model ecosystem" />
+
   <title>HF Viewer — Explore Hugging Face Models</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -88,6 +123,26 @@
     </article>
   </template>
 
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "HF Viewer",
+      "url": "https://hf-viewer.pages.dev/",
+      "description": "Discover trending Hugging Face models with live data. Search, filter, and compare open AI models.",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "browserRequirements": "Requires JavaScript",
+      "image": "https://hf-viewer.pages.dev/og-image.png",
+      "author": {
+        "@type": "Person",
+        "name": "geminixiang",
+        "url": "https://github.com/geminixiang"
+      },
+      "sameAs": ["https://github.com/geminixiang/hf-viewer"]
+    }
+  </script>
   <script src="/app.js" defer></script>
 </body>
 </html>
