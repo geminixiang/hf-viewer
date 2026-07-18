@@ -83,6 +83,9 @@
             <option value="likes">Most liked</option>
             <option value="parameters">Largest</option>
             <option value="recent">Recently updated</option>
+            <option value="fastest">Fastest inference</option>
+            <option value="cheapest">Lowest output price</option>
+            <option value="followers">Most followed author</option>
           </select>
         </label>
         <button id="refresh" class="icon-button" type="button" aria-label="Refresh models" title="Refresh live data">
@@ -97,6 +100,18 @@
         <p id="result-count" class="result-count">LOADING LIVE MODELS...</p>
       </div>
 
+      <div class="capability-bar" aria-label="LLM capability filters">
+        <span class="capability-label">LLM SIGNALS</span>
+        <label><input id="has-api" type="checkbox" /> Live inference</label>
+        <label><input id="tool-calling" type="checkbox" /> Tool calling</label>
+        <label><input id="structured-output" type="checkbox" /> Structured output</label>
+        <label><input id="open-access" type="checkbox" /> Open access</label>
+        <label class="provider-select"><span>Provider</span><select id="provider-filter"><option value="all">Any provider</option></select></label>
+        <button id="clear-filters" class="clear-filters" type="button">CLEAR</button>
+      </div>
+
+      <div id="dataset-summary" class="dataset-summary" aria-live="polite"></div>
+
       <div id="error" class="error-panel" hidden>
         <span>!</span>
         <div><strong>Couldn't reach Hugging Face.</strong><p id="error-message">Please check your connection and try again.</p></div>
@@ -110,6 +125,10 @@
       </div>
     </section>
   </main>
+
+  <dialog id="model-dialog" class="model-dialog" aria-labelledby="dialog-title">
+    <div id="dialog-content"></div>
+  </dialog>
 
   <footer>
     <p>BUILT ON THE <a href="https://huggingface.co" target="_blank" rel="noreferrer">HUGGING FACE</a> ECOSYSTEM</p>
