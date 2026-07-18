@@ -1,3 +1,7 @@
 name = "hf-viewer"
 compatibility_date = "2026-07-08"
 pages_build_output_dir = "public"
+
+[[kv_namespaces]]
+binding = "MODEL_CACHE"
+id = "18707755a8184525b57e35b5fe07546f"
