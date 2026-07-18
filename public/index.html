@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A fast, focused viewer for discovering models on Hugging Face." />
+  <meta name="theme-color" content="#f7f6f2" />
+  <title>HF Viewer — Explore Hugging Face Models</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="HF Viewer home">
+      <span class="brand-mark" aria-hidden="true">🤗</span>
+      <span>HF VIEWER</span>
+    </a>
+    <div class="header-meta">
+      <span class="live-dot"></span>
+      <span>LIVE FROM HUGGING FACE</span>
+    </div>
+    <a class="github-link" href="https://huggingface.co/models" target="_blank" rel="noreferrer">HF MODELS <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">THE OPEN MODEL INDEX</p>
+      <h1>Find your next<br /><em>intelligence.</em></h1>
+      <p class="hero-copy">Explore the models shaping what comes next. Live data, zero clutter.</p>
+    </section>
+
+    <section class="explorer" aria-labelledby="explorer-title">
+      <div class="toolbar">
+        <label class="search-wrap">
+          <span class="sr-only">Search models</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg>
+          <input id="search" type="search" placeholder="Search model or author..." autocomplete="off" />
+          <kbd>⌘ K</kbd>
+        </label>
+        <label class="select-wrap">
+          <span class="select-label">SORT BY</span>
+          <select id="sort">
+            <option value="trending">Trending</option>
+            <option value="downloads">Most downloaded</option>
+            <option value="likes">Most liked</option>
+            <option value="parameters">Largest</option>
+            <option value="recent">Recently updated</option>
+          </select>
+        </label>
+        <button id="refresh" class="icon-button" type="button" aria-label="Refresh models" title="Refresh live data">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6v5h-5"></path><path d="M4 18v-5h5"></path><path d="M18.5 9A7 7 0 0 0 6.2 6.2L4 8M5.5 15A7 7 0 0 0 17.8 17.8L20 16"></path></svg>
+        </button>
+      </div>
+
+      <div class="filter-row">
+        <div id="filters" class="filters" role="group" aria-label="Filter by task">
+          <button class="filter active" data-filter="all">ALL</button>
+        </div>
+        <p id="result-count" class="result-count">LOADING LIVE MODELS...</p>
+      </div>
+
+      <div id="error" class="error-panel" hidden>
+        <span>!</span>
+        <div><strong>Couldn't reach Hugging Face.</strong><p id="error-message">Please check your connection and try again.</p></div>
+        <button id="retry" type="button">TRY AGAIN</button>
+      </div>
+
+      <div id="models" class="model-grid" aria-live="polite"></div>
+
+      <div class="load-more-wrap">
+        <button id="load-more" class="load-more" type="button" hidden>LOAD NEXT PAGE <span>↓</span></button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>BUILT ON THE <a href="https://huggingface.co" target="_blank" rel="noreferrer">HUGGING FACE</a> ECOSYSTEM</p>
+    <p>DATA REFRESHED <span id="refreshed">—</span></p>
+  </footer>
+
+  <template id="skeleton-template">
+    <article class="model-card skeleton-card">
+      <div class="skeleton sk-line short"></div><div class="skeleton sk-title"></div><div class="skeleton sk-line"></div>
+      <div class="skeleton-stats"><div class="skeleton sk-pill"></div><div class="skeleton sk-pill"></div></div>
+    </article>
+  </template>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

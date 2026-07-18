@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+
+# Cloudflare local state
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Agent and editor state
+.pi-subagents/
+.DS_Store
+.vscode/
+.idea/
+
+# Downloaded API snapshots (runtime uses the live API)
+models-sample.json
+
+# Logs
+*.log
+npm-debug.log*
