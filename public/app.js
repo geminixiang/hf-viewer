@@ -162,7 +162,7 @@ function applyFilters() {
     if (state.sort === "fastest") return fastestSpeed(b) - fastestSpeed(a);
     if (state.sort === "cheapest") return cheapestPrice(a) - cheapestPrice(b);
     if (state.sort === "followers") return (b.authorData?.followerCount || 0) - (a.authorData?.followerCount || 0);
-    return ((b.likes || 0) * 120 + Math.log10((b.downloads || 0) + 1) * 1000) - ((a.likes || 0) * 120 + Math.log10((a.downloads || 0) + 1) * 1000);
+    return 0; // "trending": keep Hugging Face's own trending order from the API response
   });
   state.filtered = list; render();
 }
